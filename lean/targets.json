@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-124609-02C5-AmdeberhanExponentialOfSineZeroCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fabb6929aecb98fcbb8c579f8840968e0b30ada19deda97663dd2e379c1a05cf",
+      "source": {
+        "revision": "8fdf2bc05ebaaead40ac2e0498f329b0b82b1d21",
+        "path": "README.md",
+        "sha256": "2d30240545223537e349e99d33d61c4f57a9a9f791f2cee18bdfddd669a97f0a",
+        "authors": [
+          "T. Amdeberhan"
+        ],
+        "locator": "MathOverflow question 426432, first revision, paragraph choosing the sine followed by the entire block quotation asking about the zero coefficients.",
+        "prior_credit": "T. Amdeberhan posed the question. Arsenii Sagdeev identified the sequence as OEIS A002017. Franklin T. Adams-Watters and Alapan Das described signed counts of set partitions. T. D. Noe supplied the table. The Formal Papers Team provides the formal power series identities used in the background."
+      },
+      "reading": {
+        "en": {
+          "statement": "Define the real numbers $b_n$ by the Taylor expansion at zero\n$$e^{\\sin x}=\\sum_{n=0}^{\\infty} b_n\\frac{x^n}{n!}.$$\nIs it true that for every integer $n\\ge0$, $b_n=0$ if and only if $n=3$?",
+          "title": "Is the cubic term the only vanishing Taylor coefficient of the exponential of the sine?",
+          "value": "The signed partition counts cancel at degree three. Can the positive and negative contributions ever balance again?"
+        },
+        "zh": {
+          "statement": "用函数在零点的泰勒展开定义实数列 $(b_n)_{n\\ge0}$\n$$e^{\\sin x}=\\sum_{n=0}^{\\infty} b_n\\frac{x^n}{n!}.$$\n是否对每个整数 $n\\ge0$，都有 $b_n=0$ 当且仅当 $n=3$？",
+          "title": "正弦函数取指数后，泰勒展开中是否只有三次项的系数为零？",
+          "value": "在三次项中，两类集合划分的贡献恰好抵消。这样的抵消还会再次出现吗？"
+        }
+      }
+    }
+  }
 }
