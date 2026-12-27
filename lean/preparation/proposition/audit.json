@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero returns the original function value and it is one.",
+      "clause": "range",
+      "conclusion": "The equivalence is required at every index in that complete domain.",
+      "definitions": "A natural index is the order of the derivative at the origin.",
+      "dependencies": "The Lean quantifier uses natural numbers, which include the zero index.",
+      "hypotheses": "The source series imposes no upper bound and no positive lower bound.",
+      "nonvacuity": "The index three is present together with its two adjacent indices.",
+      "quantifiers": "The quantifier includes every natural order, starting at zero.",
+      "scope_and_credit": "The summation under the closing question explicitly begins at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the origin, the sine is zero and the exponential is one.",
+      "clause": "function",
+      "conclusion": "The frozen function is exactly the composition specified in the question.",
+      "definitions": "Apply the ordinary real exponential to the ordinary real sine.",
+      "dependencies": "The chain rule, sine analyticity and real exponential analyticity suffice.",
+      "hypotheses": "Both functions are analytic at the evaluation point and the composition is analytic.",
+      "nonvacuity": "At the first order the sine derivative at zero is one and the chain rule gives one.",
+      "quantifiers": "The same real-valued function is used at every natural order.",
+      "scope_and_credit": "The final paragraph chooses sine after describing the general exponential construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorial at zero is one, so the order zero term requires no adjustment.",
+      "clause": "normalization",
+      "conclusion": "The source's named coefficient numerator is precisely the derivative in the target.",
+      "definitions": "The Taylor coefficient in degree n is the corresponding derivative divided by the index factorial.",
+      "dependencies": "Lean verifies the analytic scalar power series with the factorial denominator.",
+      "hypotheses": "Each factorial is a positive integer whose real cast is nonzero.",
+      "nonvacuity": "At order two the numerator is one and the usual power coefficient is one half.",
+      "quantifiers": "Each natural order uses the derivative of that order at zero.",
+      "scope_and_credit": "The closing expansion uses the normalized indexing also used by the OEIS sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean proves vanishing at three and proves that the order zero value is one.",
+      "clause": "test",
+      "conclusion": "It says that order three vanishes and every other natural order has a nonzero value.",
+      "definitions": "The zero predicate tests a real derivative value, and the separate index test is equality to three.",
+      "dependencies": "Lean uses the chain and product rules for the cubic case and the analytic coefficient formula.",
+      "hypotheses": "There are no extra assumptions such as a bound on the order or a residue restriction.",
+      "nonvacuity": "The independent modular recurrence verifies the adjacent orders two and four are nonzero.",
+      "quantifiers": "The statement asks for both directions of the equivalence at every index.",
+      "scope_and_credit": "The exact zero-set question is due to T. Amdeberhan in the frozen first revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b7d53582ae5672cf074b4e5ee954027c811b3bbb1316c653891570a574604d7",
+  "repository": "lean4human/L4H-20261227-124609-02C5-AmdeberhanExponentialOfSineZeroCoefficient",
+  "reviewer_operation": "site-review-Tw0Y3pIxjeMhtoQIPKhA2oZaQ-t8zQ4frwZWH6Hb0C4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses fix the full index domain, the real function, its expansion at zero with factorial normalization, and both directions of the zero test. The Lean calculation verifies the known zero, and the analytic bridge verifies the identification for all indices. The preliminary series and Bell specialization are covered in separate points.",
+  "source_digest": "2d30240545223537e349e99d33d61c4f57a9a9f791f2cee18bdfddd669a97f0a",
+  "target_id": "proposition"
+}

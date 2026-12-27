@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n\\geq0",
+      "id": "range",
+      "lean_fragment": "∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "e^{\\sin x}",
+      "id": "function",
+      "lean_fragment": "fun x : ℝ => Real.exp (Real.sin x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{b_n}{n!}x^n",
+      "id": "normalization",
+      "lean_fragment": "iteratedDeriv n (fun x : ℝ => Real.exp (Real.sin x)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$b_n=0$ iff $n=3$",
+      "id": "test",
+      "lean_fragment": "= 0 ↔ n = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8fdf2bc05ebaaead40ac2e0498f329b0b82b1d21",
+  "reading": {
+    "en": {
+      "contribution": "The signed partition counts cancel at degree three. Can the positive and negative contributions ever balance again?",
+      "credit": "T. Amdeberhan posed the question. Arsenii Sagdeev identified the sequence as OEIS A002017. Franklin T. Adams-Watters and Alapan Das described signed counts of set partitions. T. D. Noe supplied the table. The Formal Papers Team provides the formal power series identities used in the background.",
+      "motivation": "The first few derivatives change sign and one is zero. Checking more terms extends the observed range without controlling every later coefficient.",
+      "statement": "Define the real numbers $b_n$ by the Taylor expansion at zero\n$$e^{\\sin x}=\\sum_{n=0}^{\\infty} b_n\\frac{x^n}{n!}.$$\nIs it true that for every integer $n\\ge0$, $b_n=0$ if and only if $n=3$?",
+      "title": "Is the cubic term the only vanishing Taylor coefficient of the exponential of the sine?"
+    },
+    "zh": {
+      "contribution": "在三次项中，两类集合划分的贡献恰好抵消。这样的抵消还会再次出现吗？",
+      "credit": "T. Amdeberhan 提出此问。Arsenii Sagdeev 指出了数列编号 OEIS A002017。Franklin T. Adams-Watters 与 Alapan Das 分别描述了带符号的集合划分计数。数表由 T. D. Noe 提供，背景中用到的形式幂级数恒等式可见 Formal Papers Team 的工作。",
+      "motivation": "最初几阶导数有正有负，三阶导数在零点恰好为零。延长数表只能扩大观测范围，仍需判断所有更高阶的系数。",
+      "statement": "用函数在零点的泰勒展开定义实数列 $(b_n)_{n\\ge0}$\n$$e^{\\sin x}=\\sum_{n=0}^{\\infty} b_n\\frac{x^n}{n!}.$$\n是否对每个整数 $n\\ge0$，都有 $b_n=0$ 当且仅当 $n=3$？",
+      "title": "正弦函数取指数后，泰勒展开中是否只有三次项的系数为零？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-124609-02C5-AmdeberhanExponentialOfSineZeroCoefficient",
+  "review_scope": {
+    "boundary_cases": "Order zero returns the function value, one. The order three condition is inside the equivalence. No lower bound excluding other initial terms or upper bound from a table is imposed.",
+    "correspondence": {
+      "conclusion": "The normalized coefficient vanishes exactly at index three.",
+      "correspondence": "The exponential and sine are entire, so their real composition has derivatives of every order and a Taylor expansion about zero. The coefficient of the power of degree n is the derivative of order n at zero divided by the factorial of n. The source already divides its sequence entry by that factorial. Matching the two gives precisely the derivative, including the function value at order zero. The equivalence is quantified over all indices, encoding both vanishing at three and nonvanishing everywhere else.",
+      "definitions": "The index runs over all natural numbers including zero. The independent variable is real. The derivative is taken at the origin and its order equals the sequence index.",
+      "hypotheses": "There are no additional assumptions on the index or on the sign of a coefficient.",
+      "reviewer": "site-review-Tw0Y3pIxjeMhtoQIPKhA2oZaQ-t8zQ4frwZWH6Hb0C4",
+      "scope": "Order zero returns the function value, one. The order three condition is inside the equivalence. No lower bound excluding other initial terms or upper bound from a table is imposed.",
+      "source_statement": "Define the real numbers $b_n$ by the Taylor expansion at zero\n$$e^{\\sin x}=\\sum_{n=0}^{\\infty} b_n\\frac{x^n}{n!}.$$\nIs it true that for every integer $n\\ge0$, $b_n=0$ if and only if $n=3$?"
+    },
+    "dependencies": "Real exponential and sine, iterated real derivatives, and Taylor expansion at the origin.",
+    "domains": "The index runs over all natural numbers including zero. The independent variable is real. The derivative is taken at the origin and its order equals the sequence index.",
+    "nonvacuity": "Every natural number is allowed. In the cited table the coefficients at indices two and four are nonzero while the entry at three is zero.",
+    "preparer": "site-publication-8fdf2bc05ebaaead40ac2e0498f329b0b82b1d21",
+    "reviewer": "site-review-Tw0Y3pIxjeMhtoQIPKhA2oZaQ-t8zQ4frwZWH6Hb0C4",
+    "source_sha256": "2d30240545223537e349e99d33d61c4f57a9a9f791f2cee18bdfddd669a97f0a",
+    "target_digest": "fabb6929aecb98fcbb8c579f8840968e0b30ada19deda97663dd2e379c1a05cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. Amdeberhan"
+    ],
+    "locator": "MathOverflow question 426432, first revision, paragraph choosing the sine followed by the entire block quotation asking about the zero coefficients.",
+    "path": "README.md",
+    "prior_credit": "T. Amdeberhan posed the question. Arsenii Sagdeev identified the sequence as OEIS A002017. Franklin T. Adams-Watters and Alapan Das described signed counts of set partitions. T. D. Noe supplied the table. The Formal Papers Team provides the formal power series identities used in the background.",
+    "revision": "8fdf2bc05ebaaead40ac2e0498f329b0b82b1d21",
+    "sha256": "2d30240545223537e349e99d33d61c4f57a9a9f791f2cee18bdfddd669a97f0a"
+  },
+  "source_digest": "2d30240545223537e349e99d33d61c4f57a9a9f791f2cee18bdfddd669a97f0a",
+  "sources": {
+    "README.md": {
+      "sha256": "2d30240545223537e349e99d33d61c4f57a9a9f791f2cee18bdfddd669a97f0a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.IteratedDeriv.Defs\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Analysis.SpecialFunctions.Exp\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, iteratedDeriv n (fun x : ℝ => Real.exp (Real.sin x)) 0 = 0 ↔ n = 3\n",
+    "state": "preparing",
+    "target_digest": "fabb6929aecb98fcbb8c579f8840968e0b30ada19deda97663dd2e379c1a05cf"
+  },
+  "target_id": "proposition"
+}
